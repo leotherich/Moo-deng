@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moo Deng — Evet / Hayır</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      background:linear-gradient(180deg,#f7f9fc,#e6f0ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      flex-direction:column;
+      gap:24px;
+    }
+    img.moo {
+      max-width: 90%;
+      max-height: 50vh;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btns {
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button {
+      padding:16px 26px;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-size:28px;
+      transition:transform .12s ease, background-color .2s ease, font-size .2s ease;
+      color:white;
+      font-weight:700;
+      min-width:120px;
+    }
+    button:active { transform:scale(.96); }
+    #evetBtn { background-color: #28a745; } /* Yeşil */
+    #hayirBtn { background-color: #dc3545; } /* Kırmızı */
+  </style>
+</head>
+<body>
+  <img class="moo" src="https://media.giphy.com/media/3o6Zt8MgUuvSbkZYWc/giphy.gif" alt="Moo Deng GIF">
+  <div class="btns">
+    <button id="evetBtn">Evet</button>
+    <button id="hayirBtn">Hayır</button>
+  </div>
+
+  <script>
+    let evetBtn = document.getElementById('evetBtn');
+    let hayirBtn = document.getElementById('hayirBtn');
+
+    hayirBtn.addEventListener('click', () => {
+      let evetSize = parseFloat(window.getComputedStyle(evetBtn).fontSize);
+      let hayirSize = parseFloat(window.getComputedStyle(hayirBtn).fontSize);
+
+      evetBtn.style.fontSize = Math.min(evetSize + 3, 120) + 'px';
+      hayirBtn.style.fontSize = Math.max(hayirSize - 3, 12) + 'px';
+
+      if (hayirSize <= 15) {
+        hayirBtn.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-6px)' },
+          { transform: 'translateX(6px)' },
+          { transform: 'translateX(0)' }
+        ], { duration: 250, iterations: 1 });
+      }
+    });
+  </script>
+</body>
+</html>
